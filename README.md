@@ -1,19 +1,46 @@
 # go-user-crud
 
-Simple Go CRUD server using SQLite.
+go user crud is a simple Go (Golang)-based backend application that provides a RESTful API for performing CRUD (Create, Read, Update, Delete) operations on User entities.
+This application uses SQLite as its database and is designed with a project structure that clearly separates the HTTP, domain, and persistence layers.
 
-**Overview**
-- **Project:**: Minimal REST API for `User` entity (create, list, get, update, delete).
-- **Server entry:**: [cmd/server/main.go](cmd/server/main.go)
-- **Router:**: [internal/interfaces/http/router.go](internal/interfaces/http/router.go)
-- **Handler:**: [internal/infrastructure/http/user_handler.go](internal/infrastructure/http/user_handler.go)
-- **SQLite repo:**: [internal/infrastructure/persistence/sqlite_user_repository.go](internal/infrastructure/persistence/sqlite_user_repository.go)
+**Structure Project**
+go-user-crud/
+├── cmd/
+│   └── server/
+│       └── main.go                # Entry point aplikasi server
+│
+├── internal/
+│   ├── interfaces/
+│   │   └── http/
+│   │       └── router.go           # Definisi routing HTTP
+│   │
+│   ├── infrastructure/
+│   │   ├── http/
+│   │   │   └── user_handler.go     # HTTP handler untuk User
+│   │   │
+│   │   └── persistence/
+│   │       └── sqlite_user_repository.go
+│   │                               # Implementasi repository User (SQLite)
+│
+├── go.mod
+├── go.sum
+└── README.md
+
+
+**Explanation of Main Components**
+- cmd/server/main.go
+The application entry point. Initialises the database, router, and HTTP server.
+- router.go
+Responsible for defining endpoints and connecting them to handlers.
+- user_handler.go
+Handles HTTP requests and responses for the User endpoint.
+- sqlite_user_repository.go
+Manages SQLite database interactions (queries, inserts, updates, deletes).
+
 
 **Prerequisites**
 - **Go:**: 1.20+ (project uses `go 1.24`).
 - **Git:**: optional to clone repository.
-
-Note: This repository uses the pure-Go SQLite driver `modernc.org/sqlite` so a C compiler (gcc) is NOT required. If you replace the driver with `github.com/mattn/go-sqlite3`, you must install a C toolchain (e.g., MinGW) and enable CGO.
 
 **Setup**
 1. Open a terminal in the project root.
