@@ -1,10 +1,10 @@
-```# go-user-crud
+# go-user-crud
 
 go user crud is a simple Go (Golang)-based backend application that provides a RESTful API for performing CRUD (Create, Read, Update, Delete) operations on User entities.
 This application uses SQLite as its database and is designed with a project structure that clearly separates the HTTP, domain, and persistence layers.
 
 **Structure Project**
-go-user-crud/
+```go-user-crud/
 ├── cmd/
 │   └── server/
 │       └── main.go                # Entry point aplikasi server
@@ -25,7 +25,7 @@ go-user-crud/
 ├── go.mod
 ├── go.sum
 └── README.md
-
+```
 
 **Explanation of Main Components**
 - cmd/server/main.go
